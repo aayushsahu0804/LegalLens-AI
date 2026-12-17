@@ -1,0 +1,442 @@
+[
+  {
+    "id": "usr_5b59aa9d-a1a0-4fdb-aeb6-f881d5b91462",
+    "name": "Advocate Sharma",
+    "email": "test_1788766472585@legallens.ai",
+    "passwordHash": "21065d5db463effcf2ce31f0be421d9dd5f4c2a8d33d05e49d05867f6cd758061d0ebfc00631a333f70ed67c4c01e1d31a46ee22645a260a4e5dccb805ce81ef",
+    "salt": "00b01a8c38c1cda09b10cd2793aa8b80eafb6c854743b1be82e18b808c117828",
+    "createdAt": "2026-09-07T07:34:32.616Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 1,
+      "startDate": "2026-09-07T07:34:32.692Z",
+      "renewDate": "2026-10-07T07:34:32.692Z",
+      "updatedAt": "2026-09-07T07:34:32.692Z"
+    },
+    "history": [
+      {
+        "id": "hist_24052c88-a412-4b21-af15-f7f7313aa11e",
+        "documentName": "Consulting_Agreement.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Freelancer",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T07:34:32.693Z"
+      }
+    ]
+  },
+  {
+    "id": "usr_15899340-5c72-49be-960e-f9c9970facbd",
+    "name": "Pooja Verma",
+    "email": "lawyer_1788766760980@legallens.in",
+    "passwordHash": "1ffdcd2d26d2ac5758a2f476ca902ad1879cc26d4d9a1b8c07068b9f560a9e027f29055876533596e6613d34b11253916b6b2ccba5c5905e2839a76611b2134e",
+    "salt": "6b1923f67c3f22dbdda0f97d1ca029773c2c2367797e8a918b4c3060143a3c40",
+    "createdAt": "2026-09-07T07:39:21.152Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T07:39:21.204Z",
+      "renewDate": "2026-10-07T07:39:21.204Z",
+      "updatedAt": "2026-09-07T07:39:21.204Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_6ac006ae-1537-48f1-94a0-5e6350194d11",
+    "name": "Pooja Verma",
+    "email": "lawyer_1788766773135@legallens.in",
+    "passwordHash": "625475083a054693f08453173dceeb14fcb346008009e6e471e5c7bc3c6618c1627c56f2b3cae805a454a6275dd46987e2dec651bc87cfedbc44bc75f623e6cf",
+    "salt": "6f79025a86f355933d653df570165067398675e0d02a86d26fb8560524b5fc8e",
+    "createdAt": "2026-09-07T07:39:33.177Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T07:39:33.228Z",
+      "renewDate": "2026-10-07T07:39:33.228Z",
+      "updatedAt": "2026-09-07T07:39:33.228Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_2eb1960c-1723-493b-8bfb-a423371a74ac",
+    "name": "Pooja Verma",
+    "email": "lawyer_1788766802180@legallens.in",
+    "passwordHash": "8c0d00522e6f40e8ead96798ba03cb921e705aede3057a922a8f0218930924c47aaf715ecd3699bfe52d890be93e3fe9789816c9f645961f981b72af7c0dfdfa",
+    "salt": "04a80588dcccfc70450cf093e485ac26601c10afccf02947b45b06c1ac50a5b6",
+    "createdAt": "2026-09-07T07:40:02.223Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T07:40:02.273Z",
+      "renewDate": "2026-10-07T07:40:02.273Z",
+      "updatedAt": "2026-09-07T07:40:02.273Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_66c240ce-3af9-4ed3-97b6-fce18e4d7a68",
+    "name": "Pooja Verma",
+    "email": "lawyer_1788766868520@legallens.in",
+    "passwordHash": "72a16d2e6cdeaabebe6308201911f4cf7da5f405ea439f1874cc9b844eba31469c3dedc521f0d408ebf24c63f857655c11f50f439c63a68bf47a065eed554437",
+    "salt": "1f90ce7379baca96a6f900552769ff65be471e6510211b4220f6f96637fb3927",
+    "createdAt": "2026-09-07T07:41:08.562Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T07:41:08.615Z",
+      "renewDate": "2026-10-07T07:41:08.615Z",
+      "updatedAt": "2026-09-07T07:41:08.615Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_a42a5583-e504-4bd2-aa3e-c632d767b3ba",
+    "name": "Aayush Sahu",
+    "email": "aayushsahumk48@gmail.com",
+    "passwordHash": "b82c63553cba4dd3c7a1d4e06bafc4a2e555b0d57fdb3a763706ad6deb3a66550384f9dc92a1668ef24228c2bf2dd0a4a5f41d5f81152eca4f676a390721e146",
+    "salt": "1470efd9ed757b616cc248080b8967254a8178d69a2976691776c7b981dd8e49",
+    "createdAt": "2026-09-07T07:43:24.306Z",
+    "subscription": {
+      "tier": "premium",
+      "tierName": "Premium",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 1499,
+      "priceFormatted": "₹1,499",
+      "analysesLimit": -1,
+      "analysesUsed": 19,
+      "startDate": "2026-09-21T05:51:26.580Z",
+      "renewDate": "2026-10-21T05:51:26.580Z",
+      "updatedAt": "2026-09-21T05:51:26.580Z"
+    },
+    "history": [
+      {
+        "id": "hist_c407d1be-ef96-4fa3-8259-586ea94f1856",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "en",
+        "analyzedAt": "2026-10-07T04:41:49.852Z"
+      },
+      {
+        "id": "hist_04a070de-8e11-4463-ab3c-52119866da33",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "en",
+        "analyzedAt": "2026-10-07T04:41:49.840Z"
+      },
+      {
+        "id": "hist_c5a54a1d-18c8-459c-9244-ef2b15ee33fc",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Tenant",
+        "language": "ur",
+        "analyzedAt": "2026-09-08T08:14:48.458Z"
+      },
+      {
+        "id": "hist_5f056f8e-7226-436c-b8ec-26fad2dc0bac",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Tenant",
+        "language": "ur",
+        "analyzedAt": "2026-09-08T07:43:31.851Z"
+      },
+      {
+        "id": "hist_2e529300-9d42-4121-b18a-2263139b8a6d",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Tenant",
+        "language": "ur",
+        "analyzedAt": "2026-09-08T07:43:31.840Z"
+      },
+      {
+        "id": "hist_b37b10da-0c0f-4149-b83c-9f5e01366f56",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Freelancer",
+        "language": "zh",
+        "analyzedAt": "2026-09-08T07:30:58.411Z"
+      },
+      {
+        "id": "hist_d59394e7-7773-481a-a321-11610d300563",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Freelancer",
+        "language": "zh",
+        "analyzedAt": "2026-09-08T07:30:58.406Z"
+      },
+      {
+        "id": "hist_497f1212-935a-4835-9584-c3f4ea59efba",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "es",
+        "analyzedAt": "2026-09-08T06:24:37.544Z"
+      },
+      {
+        "id": "hist_e38b9df8-99ef-4c3c-8003-4b3a07300f45",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "es",
+        "analyzedAt": "2026-09-08T06:24:37.537Z"
+      },
+      {
+        "id": "hist_b6f6b780-bbd3-42a4-b381-a979e274f00c",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "ja",
+        "analyzedAt": "2026-09-08T06:23:09.159Z"
+      },
+      {
+        "id": "hist_e166d05d-dbd2-452b-aaf4-1b79eb3ec322",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "ja",
+        "analyzedAt": "2026-09-08T05:55:37.611Z"
+      },
+      {
+        "id": "hist_a06d11e1-bc7b-43da-9d0c-fd33ee22cb98",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "ja",
+        "analyzedAt": "2026-09-08T05:55:37.598Z"
+      },
+      {
+        "id": "hist_22f4ca8c-f190-4383-a421-2b22840f7d36",
+        "documentName": "Test1.pdf",
+        "riskScore": 72,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T08:40:22.818Z"
+      },
+      {
+        "id": "hist_dc596429-3c58-4b4e-a49d-66bb18c0722f",
+        "documentName": "Test1.pdf",
+        "riskScore": 72,
+        "riskLevel": "High Risk",
+        "persona": "Employee",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T08:40:22.812Z"
+      },
+      {
+        "id": "hist_461db274-06fc-41dc-8724-8b373b214c91",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "ja",
+        "analyzedAt": "2026-09-07T08:02:35.502Z"
+      },
+      {
+        "id": "hist_5a78ff77-f812-454e-832a-cf35f41de0c8",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "ja",
+        "analyzedAt": "2026-09-07T08:02:35.489Z"
+      },
+      {
+        "id": "hist_768ae261-03d0-4376-96a6-73df972bbda1",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T07:46:51.804Z"
+      },
+      {
+        "id": "hist_c8b15ec9-022f-46d4-9db3-b08d258f3e95",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T07:46:37.274Z"
+      },
+      {
+        "id": "hist_b449a7de-bd7d-466c-a58e-dbd04cb1739b",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "hi",
+        "analyzedAt": "2026-09-07T07:46:37.266Z"
+      }
+    ]
+  },
+  {
+    "id": "usr_8e390330-fe23-417c-8bad-b77f5beeae08",
+    "name": "Comparison Tester",
+    "email": "compare_test_1788770159716@example.com",
+    "passwordHash": "523081e4f5cefe47747ecfbf8085ab94712c7277d380eb0cb515604b6ef168ed86cfd2314c0d52fcb7c4794c20790207dbe7adc03a4fb92514e4cfa23a5a224c",
+    "salt": "de4eccd2b4e213017207206aeca116dd41c1611a1ba2e2ca726aaa69052660ea",
+    "createdAt": "2026-09-07T08:35:59.748Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T08:35:59.760Z",
+      "renewDate": "2026-10-07T08:35:59.760Z",
+      "updatedAt": "2026-09-07T08:35:59.760Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_6a95cd93-6343-4d41-bda2-199cb81fdf02",
+    "name": "Free HTTP User",
+    "email": "free_http_user_1788770249788@example.com",
+    "passwordHash": "d943565dfbbfb4bff389d69e7b199a571133a7f2a60d422dcbcf36e9fcd17332cccf2e12f2ef5324206f38692b9b000f6097fc1f02f5b1b24150e643df18aad9",
+    "salt": "95e819446944eb4f74f70ec8f571db60417ab2cd6d4decfc9af0a83eeeb7b3dd",
+    "createdAt": "2026-09-07T08:37:29.819Z",
+    "subscription": {
+      "tier": "pro",
+      "tierName": "Pro",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 499,
+      "priceFormatted": "₹499",
+      "analysesLimit": 25,
+      "analysesUsed": 0,
+      "startDate": "2026-09-07T08:37:29.836Z",
+      "renewDate": "2026-10-07T08:37:29.836Z",
+      "updatedAt": "2026-09-07T08:37:29.836Z"
+    },
+    "history": []
+  },
+  {
+    "id": "usr_2abcd405-8edc-4ad4-8b1a-45c37b720808",
+    "name": "Aayush",
+    "email": "aayushsahuzoom@gmail.com",
+    "passwordHash": "2fb25e076bcfb9c6ca60329937ebec74b4cfdd127bdd7f0358a194f8f6f45777c4056b20f9277bdd0696170b599dc6a728d4c67cf218d1735ed1474c7dbfa7bc",
+    "salt": "525c5fd20bb4c05ad74c777d1e882685a16a2bf8d19c7c3f6358560c2931d992",
+    "createdAt": "2026-10-24T17:42:48.952Z",
+    "subscription": {
+      "tier": "free",
+      "tierName": "Free",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 0,
+      "priceFormatted": "₹0",
+      "analysesLimit": 3,
+      "analysesUsed": 2,
+      "startDate": "2026-10-24T17:42:48.952Z",
+      "renewDate": null
+    },
+    "history": [
+      {
+        "id": "hist_ae816830-6764-4925-b932-9c967be81204",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "en",
+        "analyzedAt": "2026-10-24T17:54:27.787Z"
+      },
+      {
+        "id": "hist_374d547c-ae69-4b68-8a0d-955b3995eff3",
+        "documentName": "Test1.pdf",
+        "riskScore": 75,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "en",
+        "analyzedAt": "2026-10-24T17:54:27.781Z"
+      }
+    ]
+  },
+  {
+    "id": "usr_3c0dbf3f-136f-4ea9-b65e-52bfa36913c2",
+    "name": "Aayush",
+    "email": "en23cs301029@medicaps.ac.in",
+    "passwordHash": "131e54e39ee494b01fa3000312e553640a701d929e2383786b67b8329a1038e0e852d10e760f5c2207cab92b7bda0f2d0bf95ad75918a756cf841a43a76be5e2",
+    "salt": "3c7c24bf17dc3751fc907a377879fde8fccdbb70ad3db873a018dc62cc30f061",
+    "createdAt": "2026-10-28T04:12:56.992Z",
+    "subscription": {
+      "tier": "premium",
+      "tierName": "Premium",
+      "status": "active",
+      "billingCycle": "monthly",
+      "currency": "INR",
+      "price": 1499,
+      "priceFormatted": "₹1,499",
+      "analysesLimit": -1,
+      "analysesUsed": 1,
+      "startDate": "2026-10-28T04:13:08.753Z",
+      "renewDate": "2026-11-27T04:13:08.753Z",
+      "updatedAt": "2026-10-28T04:13:08.753Z"
+    },
+    "history": [
+      {
+        "id": "hist_5b199673-7f8c-40e7-aa7a-d661944a6dd7",
+        "documentName": "Test1.pdf",
+        "riskScore": 78,
+        "riskLevel": "High Risk",
+        "persona": "Student",
+        "language": "en",
+        "analyzedAt": "2026-10-28T04:12:57.033Z"
+      }
+    ]
+  }
+]

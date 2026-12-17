@@ -1,3 +1,5 @@
+import { SUPPORTED_LANGUAGES } from './languages.js';
+
 export const DEMO_ANALYSIS_DATA = {
   isDemoMode: true,
   demoNotice: 'Demo Analysis — AI Processing Not Connected. The findings, clauses, and scores below are structured demonstration content illustrating the LegalLens AI analysis experience.',
@@ -302,22 +304,14 @@ export function getAnalysisData(userMetadata = {}) {
   // Merge language if provided
   if (userMetadata.language) {
     data.language.code = userMetadata.language;
-    const langMap = {
-      en: { label: 'English', nativeLabel: 'English', flag: '🇺🇸' },
-      hi: { label: 'Hindi', nativeLabel: 'हिन्दी', flag: '🇮🇳' },
-      es: { label: 'Spanish', nativeLabel: 'Español', flag: '🇪🇸' },
-      fr: { label: 'French', nativeLabel: 'Français', flag: '🇫🇷' },
-      de: { label: 'German', nativeLabel: 'Deutsch', flag: '🇩🇪' },
-      ja: { label: 'Japanese', nativeLabel: '日本語', flag: '🇯🇵' },
-      pt: { label: 'Portuguese', nativeLabel: 'Português', flag: '🇧🇷' },
-      zh: { label: 'Chinese', nativeLabel: '中文', flag: '🇨🇳' },
-    };
-    if (langMap[userMetadata.language]) {
-      data.language.label = langMap[userMetadata.language].label;
-      data.language.nativeLabel = langMap[userMetadata.language].nativeLabel;
-      data.language.flag = langMap[userMetadata.language].flag;
+    const foundLang = SUPPORTED_LANGUAGES.find((l) => l.code === userMetadata.language);
+    if (foundLang) {
+      data.language.label = foundLang.label;
+      data.language.nativeLabel = foundLang.nativeLabel;
+      data.language.flag = foundLang.flag;
     }
   }
 
   return data;
 }
+

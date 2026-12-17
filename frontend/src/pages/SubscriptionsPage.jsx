@@ -1,22 +1,23 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const TIERS = [
   {
     id: 'free',
     name: 'Free',
     tagline: 'Essential clarity for individuals and simple contracts.',
-    priceMonthly: '$0',
-    priceAnnual: '$0',
+    priceMonthly: '₹0',
+    priceAnnual: '₹0',
     period: 'forever',
     recommended: false,
     ctaText: 'Get Started Free',
     ctaVariant: 'outline',
     features: [
       'Basic document analysis',
-      'Limited document analyses (3 / month)',
-      'Basic risk detection',
-      'Ask questions about a document',
+      '3 document analyses / month',
+      'Basic risk & obligation detection',
+      'Document Q&A assistant',
     ],
     limitations: [
       'Standard processing queue',
@@ -28,20 +29,20 @@ const TIERS = [
     id: 'pro',
     name: 'Pro',
     tagline: 'Deep intelligence for professionals, freelancers & small teams.',
-    priceMonthly: '$29',
-    priceAnnual: '$24',
+    priceMonthly: '₹499',
+    priceAnnual: '₹399',
     period: 'per month',
     recommended: true,
     badge: 'Recommended',
-    ctaText: 'Start Pro Trial',
+    ctaText: 'Upgrade to Pro',
     ctaVariant: 'primary',
     features: [
-      'More document analyses (25 / month)',
-      'Advanced risk detection',
-      'Detailed clause analysis',
-      'Multilingual analysis (8+ languages)',
-      'Downloadable reports (PDF / DOCX)',
-      'Contract comparison',
+      '25 document analyses / month',
+      'Advanced legal risk detection',
+      'Detailed clause breakdown',
+      'Multilingual live analysis (8+ languages)',
+      'Downloadable structured reports',
+      'Contract comparison & versioning',
     ],
     limitations: [],
   },
@@ -49,20 +50,20 @@ const TIERS = [
     id: 'premium',
     name: 'Premium',
     tagline: 'Unrestricted legal intelligence for high-volume teams & enterprises.',
-    priceMonthly: '$79',
-    priceAnnual: '$65',
+    priceMonthly: '₹1,499',
+    priceAnnual: '₹1,199',
     period: 'per month',
     recommended: false,
     badge: 'Maximum Power',
     ctaText: 'Upgrade to Premium',
     ctaVariant: 'outline',
     features: [
-      'Highest usage limits (Unlimited analyses)',
-      'Advanced personalized analysis',
+      'Unlimited document analyses',
+      'Advanced personalized legal personas',
       'Priority processing pipeline',
-      'Advanced contract comparison (multi-version)',
-      'Full analysis & customizable audit reports',
-      'Dedicated support & audit logging',
+      'Multi-version contract comparison',
+      'Full legal audit reports & exports',
+      'Dedicated support & priority Q&A',
     ],
     limitations: [],
   },
@@ -70,12 +71,48 @@ const TIERS = [
 
 export default function SubscriptionsPage() {
   const [billingCycle, setBillingCycle] = useState('monthly');
-  const [selectedPlanNotice, setSelectedPlanNotice] = useState(null);
+  const [statusNotice, setStatusNotice] = useState(null);
+  const [isUpdating, setIsUpdating] = useState(false);
 
-  const handlePlanSelect = (tier) => {
-    setSelectedPlanNotice(
-      `You selected the ${tier.name} plan. Payment gateway integration will be available in an upcoming milestone.`
-    );
+  const { user, isAuthenticated, updateSubscription, openAuthModal } = useAuth();
+
+  const currentTierId = user?.subscription?.tier || (isAuthenticated ? 'free' : null);
+
+  const handlePlanSelect = async (tier) => {
+    // If not authenticated, prompt user to log in/register so subscription is linked to an account
+    if (!isAuthenticated) {
+      openAuthModal(
+        'register',
+        `Create an account or sign in to activate the ${tier.name} plan (in INR ₹).`
+      );
+      return;
+    }
+
+    if (tier.id === currentTierId) {
+      setStatusNotice({
+        type: 'info',
+        message: `You are currently active on the ${tier.name} tier (${user?.subscription?.currency || 'INR'}).`,
+      });
+      return;
+    }
+
+    setIsUpdating(true);
+    setStatusNotice(null);
+
+    try {
+      const updatedUser = await updateSubscription(tier.id, billingCycle);
+      setStatusNotice({
+        type: 'success',
+        message: `Successfully updated your account to the ${updatedUser.subscription.tierName} plan (${updatedUser.subscription.priceFormatted} ${billingCycle === 'annual' ? '/yr' : '/mo'}).`,
+      });
+    } catch (err) {
+      setStatusNotice({
+        type: 'error',
+        message: err.message || 'Failed to update subscription. Please try again.',
+      });
+    } finally {
+      setIsUpdating(false);
+    }
   };
 
   return (
@@ -88,13 +125,13 @@ export default function SubscriptionsPage() {
         {/* Header Title & Tagline */}
         <div className="max-w-3xl mx-auto text-center">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-6">
-            Transparent Pricing
+            Transparent INR Pricing
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight">
-            Flexible Plans for Every Legal Need
+            Flexible Plans in Indian Rupees (₹)
           </h1>
           <p className="mt-4 sm:mt-6 text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mx-auto">
-            Choose the right tier to analyze, audit, and decode your contracts with confidence. Transparent pricing with no hidden lock-ins.
+            Choose the right tier to analyze, audit, and decode your contracts with confidence. Transparent Indian Rupee pricing with no hidden lock-ins.
           </p>
 
           {/* Billing Toggle (Monthly / Annual) */}
@@ -127,23 +164,38 @@ export default function SubscriptionsPage() {
           </div>
         </div>
 
-        {/* Informational Banner */}
-        {selectedPlanNotice ? (
-          <div className="mt-8 max-w-xl mx-auto p-4 rounded-xl bg-indigo-950/50 border border-indigo-500/30 text-indigo-200 text-xs sm:text-sm text-center animate-in fade-in duration-200 flex items-center justify-between gap-3">
-            <span>{selectedPlanNotice}</span>
+        {/* User Account State Banner */}
+        {isAuthenticated && user && (
+          <div className="mt-6 max-w-xl mx-auto p-3.5 rounded-2xl bg-zinc-900/80 border border-zinc-800 flex items-center justify-between text-xs text-zinc-300 backdrop-blur-md">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span>Signed in as <strong className="text-white">{user.name}</strong> ({user.email})</span>
+            </div>
+            <span className="font-mono text-indigo-300 font-semibold uppercase px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-500/30">
+              Active: {user.subscription?.tierName || 'Free'}
+            </span>
+          </div>
+        )}
+
+        {/* Informational / Status Banner */}
+        {statusNotice && (
+          <div
+            className={`mt-6 max-w-xl mx-auto p-4 rounded-xl text-xs sm:text-sm text-center animate-in fade-in duration-200 flex items-center justify-between gap-3 ${
+              statusNotice.type === 'success'
+                ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-200'
+                : statusNotice.type === 'error'
+                ? 'bg-red-950/60 border border-red-500/40 text-red-200'
+                : 'bg-indigo-950/50 border border-indigo-500/30 text-indigo-200'
+            }`}
+          >
+            <span>{statusNotice.message}</span>
             <button
               type="button"
-              onClick={() => setSelectedPlanNotice(null)}
+              onClick={() => setStatusNotice(null)}
               className="text-zinc-400 hover:text-white text-xs font-mono px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 cursor-pointer shrink-0"
             >
               Dismiss
             </button>
-          </div>
-        ) : (
-          <div className="mt-6 max-w-md mx-auto text-center">
-            <p className="text-xs text-zinc-500 font-mono">
-              [Preview Mode: Payment processing & Stripe integration scheduled for next milestone]
-            </p>
           </div>
         )}
 
@@ -151,24 +203,33 @@ export default function SubscriptionsPage() {
         <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
           {TIERS.map((tier) => {
             const price = billingCycle === 'annual' ? tier.priceAnnual : tier.priceMonthly;
+            const isCurrentPlan = currentTierId === tier.id;
 
             return (
               <div
                 key={tier.id}
                 className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 backdrop-blur-xl ${
-                  tier.recommended
+                  isCurrentPlan
+                    ? 'bg-gradient-to-b from-emerald-950/30 via-zinc-900/95 to-zinc-950 border-2 border-emerald-500/60 shadow-[0_0_40px_-10px_rgba(16,185,129,0.25)]'
+                    : tier.recommended
                     ? 'bg-gradient-to-b from-indigo-950/40 via-zinc-900/90 to-zinc-950 border-2 border-indigo-500/60 shadow-[0_0_40px_-10px_rgba(99,102,241,0.3)] lg:-translate-y-2'
                     : 'bg-zinc-900/40 border border-white/[0.08] hover:border-zinc-700/80 hover:bg-zinc-900/60'
                 }`}
               >
-                {/* Highlight Badge for Recommended Plan */}
-                {tier.recommended && (
+                {/* Highlight Badge for Plan */}
+                {isCurrentPlan ? (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                    <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-600 text-white shadow-md border border-emerald-400/40">
+                      Your Active Plan
+                    </span>
+                  </div>
+                ) : tier.recommended ? (
                   <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
                     <span className="px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-indigo-500 to-sky-500 text-white shadow-md">
                       {tier.badge}
                     </span>
                   </div>
-                )}
+                ) : null}
 
                 <div>
                   {/* Plan Name & Tagline */}
@@ -176,7 +237,7 @@ export default function SubscriptionsPage() {
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                       {tier.name}
                     </h3>
-                    {!tier.recommended && tier.badge && (
+                    {!tier.recommended && !isCurrentPlan && tier.badge && (
                       <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">
                         {tier.badge}
                       </span>
@@ -187,7 +248,7 @@ export default function SubscriptionsPage() {
                     {tier.tagline}
                   </p>
 
-                  {/* Pricing Display */}
+                  {/* Pricing Display in INR */}
                   <div className="mt-6 pb-6 border-b border-zinc-800/80 flex items-baseline gap-2">
                     <span className="text-4xl sm:text-5xl font-extrabold text-white font-mono tracking-tight">
                       {price}
@@ -196,6 +257,12 @@ export default function SubscriptionsPage() {
                       / {tier.period}
                     </span>
                   </div>
+
+                  {billingCycle === 'annual' && tier.id !== 'free' && (
+                    <div className="pt-2 text-[11px] text-indigo-300 font-mono">
+                      Billed annually ({tier.id === 'pro' ? '₹4,788' : '₹14,388'} / year)
+                    </div>
+                  )}
 
                   {/* Features List */}
                   <div className="mt-6 space-y-3.5">
@@ -207,7 +274,7 @@ export default function SubscriptionsPage() {
                         <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-300">
                           <svg
                             className={`w-4 h-4 mt-0.5 shrink-0 ${
-                              tier.recommended ? 'text-indigo-400' : 'text-sky-400'
+                              isCurrentPlan ? 'text-emerald-400' : tier.recommended ? 'text-indigo-400' : 'text-sky-400'
                             }`}
                             fill="none"
                             stroke="currentColor"
@@ -240,14 +307,30 @@ export default function SubscriptionsPage() {
                 <div className="mt-8 pt-6 border-t border-zinc-800/80">
                   <button
                     type="button"
+                    disabled={isUpdating || isCurrentPlan}
                     onClick={() => handlePlanSelect(tier)}
-                    className={`w-full py-3.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer ${
-                      tier.recommended
+                    className={`w-full py-3.5 px-4 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer disabled:cursor-default ${
+                      isCurrentPlan
+                        ? 'text-emerald-300 bg-emerald-950/40 border border-emerald-500/40 opacity-90'
+                        : tier.recommended
                         ? 'text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-600 hover:from-indigo-500 hover:to-sky-500 shadow-[0_0_25px_rgba(99,102,241,0.4)] active:scale-98 border border-indigo-400/30'
                         : 'text-zinc-200 bg-zinc-800/80 hover:bg-zinc-700/80 hover:text-white border border-zinc-700/60 active:scale-98'
                     }`}
                   >
-                    {tier.ctaText}
+                    {isCurrentPlan ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Current Plan
+                      </span>
+                    ) : isUpdating ? (
+                      'Updating...'
+                    ) : isAuthenticated ? (
+                      `Select ${tier.name} (INR)`
+                    ) : (
+                      tier.ctaText
+                    )}
                   </button>
                 </div>
               </div>
@@ -255,8 +338,8 @@ export default function SubscriptionsPage() {
           })}
         </div>
 
-        {/* Back Link / Additional FAQ notice */}
-        <div className="mt-16 text-center">
+        {/* Back Link & Info notice */}
+        <div className="mt-16 text-center space-y-3">
           <Link
             to="/"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-400 hover:text-indigo-300 transition-colors"
@@ -266,9 +349,13 @@ export default function SubscriptionsPage() {
             </svg>
             <span>Back to LegalLens AI Overview</span>
           </Link>
+          <p className="text-xs text-zinc-500 font-mono">
+            All prices are denominated in Indian National Rupees (INR / ₹) with GST compliance.
+          </p>
         </div>
 
       </div>
     </div>
   );
 }
+

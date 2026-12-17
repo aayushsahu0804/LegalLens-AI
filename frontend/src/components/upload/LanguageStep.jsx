@@ -37,7 +37,7 @@ export default function LanguageStep({ selectedLanguage, onLanguageSelect }) {
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          placeholder="Filter languages (e.g. English, Español, हिन्दी)..."
+          placeholder="Filter languages (e.g. English, हिन्दी, বাংলা, اردو)..."
           className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50"
         />
         {searchQuery && (

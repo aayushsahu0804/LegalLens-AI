@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SUPPORTED_LANGUAGES } from '../../constants/languages';
 import { PERSONA_OPTIONS } from '../../constants/upload';
+import { analyzeDocument } from '../../services/api';
 
 function formatFileSize(bytes) {
   if (!bytes || bytes === 0) return '0 Bytes';
@@ -11,6 +12,13 @@ function formatFileSize(bytes) {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
 }
 
+const LOADING_STAGES = [
+  'Extracting & indexing document text...',
+  'AI evaluating legal risks & clauses...',
+  'Generating plain-language breakdown & recommendations...',
+  'Structuring verified legal intelligence dashboard...',
+];
+
 export default function ReviewStep({
   file,
   persona,
@@ -19,7 +27,18 @@ export default function ReviewStep({
   onGoToStep,
 }) {
   const navigate = useNavigate();
-  const [isSimulatingAnalysis, setIsSimulatingAnalysis] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadingStageIndex, setLoadingStageIndex] = useState(0);
+  const [errorMessage, setErrorMessage] = useState(null);
+
+  // Advance loading stage text smoothly while awaiting Gemini response
+  useEffect(() => {
+    if (!isLoading) return;
+    const interval = setInterval(() => {
+      setLoadingStageIndex((prev) => (prev < LOADING_STAGES.length - 1 ? prev + 1 : prev));
+    }, 2400);
+    return () => clearInterval(interval);
+  }, [isLoading]);
 
   // Lookups
   const personaObj = PERSONA_OPTIONS.find((p) => p.id === persona) || {
@@ -34,26 +53,35 @@ export default function ReviewStep({
     flag: '🌐',
   };
 
-  const handleAnalyzeClick = () => {
-    setIsSimulatingAnalysis(true);
-    setTimeout(() => {
-      setIsSimulatingAnalysis(false);
+  const handleAnalyzeClick = async () => {
+    if (!file) return;
+
+    setIsLoading(true);
+    setErrorMessage(null);
+    setLoadingStageIndex(0);
+
+    try {
+      const realAnalysisData = await analyzeDocument({
+        file,
+        persona,
+        customPersona,
+        language,
+      });
+
+      setIsLoading(false);
       navigate('/analysis', {
         state: {
-          file: file
-            ? {
-                name: file.name,
-                size: file.size,
-                type: file.type,
-                sizeFormatted: formatFileSize(file.size),
-              }
-            : null,
-          persona,
-          customPersona,
-          language,
+          analysis: realAnalysisData,
+          isRealAi: true,
         },
       });
-    }, 400);
+    } catch (err) {
+      console.error('[Document Analysis Failed]:', err);
+      setIsLoading(false);
+      setErrorMessage(
+        err.message || 'Analysis could not be completed. Please verify the document and try again.'
+      );
+    }
   };
 
   return (
@@ -64,9 +92,48 @@ export default function ReviewStep({
           Review & Configure Analysis
         </h2>
         <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
-          Verify your document parameters, perspective, and output language before initiating the analysis workflow.
+          Verify your document parameters, perspective, and output language before initiating the real AI analysis pipeline.
         </p>
       </div>
+
+      {/* Error Banner if analysis fails */}
+      {errorMessage && (
+        <div
+          role="alert"
+          className="max-w-3xl mx-auto p-5 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs sm:text-sm space-y-3 animate-in fade-in slide-in-from-top-2 duration-200"
+        >
+          <div className="flex items-start gap-3">
+            <svg className="w-5 h-5 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+            <div className="flex-1 space-y-1">
+              <span className="font-bold text-red-300 block text-sm sm:text-base">
+                Analysis could not be completed
+              </span>
+              <p className="text-red-200/90 leading-relaxed">
+                {errorMessage}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2 border-t border-red-500/20">
+            <button
+              type="button"
+              onClick={() => onGoToStep(1)}
+              className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 border border-zinc-700/80 transition-colors cursor-pointer"
+            >
+              Choose Different PDF
+            </button>
+            <button
+              type="button"
+              onClick={handleAnalyzeClick}
+              className="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-red-600 hover:bg-red-500 shadow-md transition-all cursor-pointer"
+            >
+              Try Again
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Review Summary Grid */}
       <div className="max-w-3xl mx-auto space-y-4">
@@ -95,8 +162,9 @@ export default function ReviewStep({
 
           <button
             type="button"
+            disabled={isLoading}
             onClick={() => onGoToStep(1)}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer disabled:opacity-40"
           >
             Change
           </button>
@@ -130,8 +198,9 @@ export default function ReviewStep({
 
           <button
             type="button"
+            disabled={isLoading}
             onClick={() => onGoToStep(2)}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer disabled:opacity-40"
           >
             Change
           </button>
@@ -163,8 +232,9 @@ export default function ReviewStep({
 
           <button
             type="button"
+            disabled={isLoading}
             onClick={() => onGoToStep(3)}
-            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer"
+            className="px-3.5 py-1.5 rounded-xl text-xs font-medium text-indigo-300 hover:text-white bg-indigo-950/40 hover:bg-indigo-900/60 border border-indigo-500/30 transition-colors self-start sm:self-center cursor-pointer disabled:opacity-40"
           >
             Change
           </button>
@@ -177,17 +247,17 @@ export default function ReviewStep({
         <button
           type="button"
           onClick={handleAnalyzeClick}
-          disabled={isSimulatingAnalysis || !file}
+          disabled={isLoading || !file}
           className="group relative inline-flex items-center justify-center gap-3 px-10 py-4 w-full sm:w-auto rounded-xl font-bold text-base text-white bg-gradient-to-r from-indigo-600 via-indigo-500 to-sky-600 hover:from-indigo-500 hover:to-sky-500 shadow-[0_0_35px_rgba(99,102,241,0.45)] hover:shadow-[0_0_45px_rgba(99,102,241,0.65)] transition-all duration-300 transform active:scale-98 border border-indigo-400/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {isSimulatingAnalysis ? (
-            <>
+          {isLoading ? (
+            <div className="flex items-center gap-3">
               <svg className="animate-spin w-5 h-5 text-white" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z" />
               </svg>
-              <span>Preparing Payload...</span>
-            </>
+              <span>{LOADING_STAGES[loadingStageIndex]}</span>
+            </div>
           ) : (
             <>
               {/* Sparkle / Lens Icon */}
@@ -203,7 +273,9 @@ export default function ReviewStep({
         </button>
 
         <p className="mt-3 text-xs text-zinc-500 text-center font-mono">
-          Ready for analysis • Transitions to LegalLens AI Dashboard
+          {isLoading
+            ? 'Processing in-memory • Secure analysis via AI pipeline'
+            : 'Initiates real AI extraction and legal risk analysis'}
         </p>
       </div>
     </div>
